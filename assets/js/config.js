@@ -36,10 +36,12 @@ window.SATRON = {
     ],
 
     // "Hizmet verdiğimiz markalar" şeridi
+    // "Hizmet verdiğimiz markalar" şeridi
     markalar: [
         "Renault", "Fiat", "Ford", "Opel", "Chevrolet", "Volkswagen",
         "Toyota", "Hyundai", "Peugeot", "Citroën", "Dacia", "Honda",
-        "Kia", "Nissan", "Skoda", "Seat"
+        "Kia", "Nissan", "Skoda", "Seat",
+        "Mercedes-Benz", "Daihatsu", "Iveco", "Isuzu"
     ],
 
     // Yapılan İşlemler > Örnek Uygulamalar
