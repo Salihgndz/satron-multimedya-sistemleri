@@ -12,7 +12,7 @@ window.SATRON = {
     kisaAd: "SATRON",
 
     // Şirket e-postası (domaine bağlı kurumsal e-posta açıldığında güncelleyin)
-    email: "info@satronmultimedyasistemleri.com",
+    email: "satroid2025@gmail.com",
 
     // Şirket internet adresi
     web: "https://satronmultimedyasistemleri.com",
@@ -31,8 +31,8 @@ window.SATRON = {
 
     // İki yetkili – unvanlar aynı
     yetkililer: [
-        { ad: "Onur Doğan", unvan: "Firma Yetkilisi", telefon: "+90 532 470 64 54" },
-        { ad: "Cihat", unvan: "Firma Yetkilisi", telefon: "+90 5XX XXX XX XX" }
+        { ad: "Onur", unvan: "Firma Yetkilisi", telefon: "+90 532 470 64 54" },
+        { ad: "Cihat", unvan: "Firma Yetkilisi", telefon: "+90 542  123 60 34" }
     ],
 
     // "Hizmet verdiğimiz markalar" şeridi
@@ -45,9 +45,8 @@ window.SATRON = {
     // Yapılan İşlemler > Örnek Uygulamalar
     // video: assets/video klasöründeki dosya | poster: önizleme görseli (isteğe bağlı)
     isler: [
-        { baslik: "Chevrolet Multimedya Uygulaması", marka: "Chevrolet", video: "assets/video/chevrolet.mp4", poster: "" },
-        { baslik: "Ford Multimedya Uygulaması",      marka: "Ford",      video: "assets/video/ford.mp4",      poster: "" },
-        { baslik: "Opel Multimedya Uygulaması",      marka: "Opel",      video: "assets/video/opel.mp4",      poster: "" },
-        { baslik: "Renault Multimedya Uygulaması",   marka: "Renault",   video: "assets/video/renault.mp4",   poster: "" }
+        // Videolar gelince bu satırın başındaki // işaretini kaldırıp bilgileri doldurun:
+        // { baslik: "Fiat Egea Multimedya Ekran", marka: "Fiat", video: "assets/video/fiat-egea.mp4", poster: "" },
     ]
+
 };

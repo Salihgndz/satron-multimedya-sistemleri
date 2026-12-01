@@ -156,6 +156,17 @@
         if (!grid) return;
         const isler = C.isler || [];
 
+        // Liste boşsa: filtreyi gizle, "yakında" kartı göster
+        if (isler.length === 0) {
+            if (filtre) filtre.hidden = true;
+            grid.innerHTML =
+                '<div class="is-bos reveal">' + ikonSvg("dashcam") +
+                "<h3>Yeni uygulama videolarımız hazırlanıyor</h3>" +
+                "<p>Çok yakında burada olacak. Bu sürede çalışmalarımızı Instagram hesabımızdan takip edebilirsiniz.</p>" +
+                "</div>";
+            return;
+        }
+
         if (filtre) {
             const markalar = ["Tümü"].concat(Array.from(new Set(isler.map((i) => i.marka))));
             filtre.innerHTML = markalar.map((m, i) =>
