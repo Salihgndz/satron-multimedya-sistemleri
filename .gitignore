@@ -1,0 +1,19 @@
+# PyCharm / Python
+.idea/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Deneme ve gereksiz dosyalar
+deeeeeeneme.py
+*-gereksiz.mp4
+_eski/
+
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tek seferlik kurulum script'i
+kurulum.py

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#01040b"/>
+      <stop offset="0.75" stop-color="#06182c"/>
+      <stop offset="1" stop-color="#0b2a44"/>
+    </linearGradient>
+    <linearGradient id="yol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1f33"/>
+      <stop offset="1" stop-color="#03070f"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1424"/>
+      <stop offset="1" stop-color="#03060d"/>
+    </linearGradient>
+    <linearGradient id="ekran" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#062c45"/>
+      <stop offset="1" stop-color="#02101e"/>
+    </linearGradient>
+    <radialGradient id="ekranIsik" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00b4d8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#00b4d8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bulanik" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="cokBulanik" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+
+  <!-- Gece manzarası -->
+  <rect width="1920" height="1080" fill="url(#gok)"/>
+  <path d="M0 470 L1920 470 L1920 1080 L0 1080 Z" fill="url(#yol)"/>
+  <path d="M1080 470 L700 1080 M1100 470 L1700 1080" stroke="#0f3550" stroke-width="3" opacity="0.7"/>
+  <path d="M1090 480 L1080 560 M1088 600 L1072 700 M1084 750 L1060 880" stroke="#1c5a7a" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Şehir ışıkları (bokeh) -->
+  <g filter="url(#bulanik)" opacity="0.9">
+    <circle cx="560" cy="455" r="10" fill="#ffb347" opacity="0.7"/>
+    <circle cx="640" cy="448" r="7" fill="#00b4d8"/>
+    <circle cx="760" cy="460" r="12" fill="#ff8c42" opacity="0.6"/>
+    <circle cx="880" cy="452" r="8" fill="#48cae4"/>
+    <circle cx="1010" cy="458" r="14" fill="#ffd166" opacity="0.55"/>
+    <circle cx="1180" cy="450" r="9" fill="#00b4d8"/>
+    <circle cx="1290" cy="462" r="13" fill="#ff8c42" opacity="0.6"/>
+    <circle cx="1420" cy="447" r="7" fill="#48cae4"/>
+    <circle cx="1530" cy="458" r="11" fill="#ffb347" opacity="0.6"/>
+    <circle cx="1660" cy="452" r="8" fill="#00b4d8"/>
+  </g>
+  <ellipse cx="1100" cy="470" rx="900" ry="40" fill="#00b4d8" opacity="0.08" filter="url(#cokBulanik)"/>
+
+  <!-- Ön cam çerçevesi -->
+  <path d="M0 0 L260 0 L120 640 L0 700 Z" fill="#02050b"/>
+  <path d="M1920 0 L1700 0 L1830 600 L1920 640 Z" fill="#02050b"/>
+  <path d="M0 0 H1920 V70 Q960 20 0 70 Z" fill="#02050b"/>
+
+  <!-- Gösterge paneli -->
+  <path d="M0 640 Q960 470 1920 600 L1920 1080 L0 1080 Z" fill="url(#panel)"/>
+  <!-- Ambiyans aydınlatma şeridi -->
+  <path d="M0 660 Q960 495 1920 620" fill="none" stroke="#00b4d8" stroke-width="6" opacity="0.5" filter="url(#bulanik)"/>
+  <path d="M0 660 Q960 495 1920 620" fill="none" stroke="#7fe6ff" stroke-width="1.5" opacity="0.8"/>
+
+  <g transform="translate(300 0)">
+  <!-- Ekran ışık hâlesi -->
+  <ellipse cx="1220" cy="760" rx="420" ry="260" fill="url(#ekranIsik)"/>
+
+  <!-- Havalandırma ızgaraları -->
+  <g fill="#060c18" stroke="#13233b" stroke-width="2">
+    <rect x="900" y="600" width="110" height="46" rx="14"/>
+    <rect x="1430" y="600" width="110" height="46" rx="14"/>
+  </g>
+  <g stroke="#1a2e4b" stroke-width="2">
+    <path d="M912 616 H998 M912 630 H998"/>
+    <path d="M1442 616 H1528 M1442 630 H1528"/>
+  </g>
+
+  <!-- Multimedya ünitesi -->
+  <rect x="960" y="660" width="520" height="320" rx="22" fill="#020509" stroke="#1d3d5e" stroke-width="3"/>
+  <rect x="978" y="678" width="484" height="284" rx="12" fill="url(#ekran)"/>
+  <!-- Ekran arayüzü: harita -->
+  <rect x="992" y="692" width="270" height="256" rx="10" fill="#041a2b"/>
+  <g stroke="#0d3550" stroke-width="2">
+    <path d="M992 760 H1262 M992 840 H1262 M1060 692 V948 M1170 692 V948"/>
+  </g>
+  <path d="M1020 930 C1060 860 1110 880 1130 820 S1200 740 1240 710" fill="none" stroke="#00b4d8" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="1020" cy="930" r="9" fill="#fff"/>
+  <circle cx="1240" cy="710" r="9" fill="#00b4d8" stroke="#fff" stroke-width="3"/>
+  <!-- Ekran arayüzü: kutucuklar -->
+  <rect x="1276" y="692" width="172" height="80" rx="10" fill="#0a2c44"/>
+  <rect x="1276" y="782" width="82" height="80" rx="10" fill="#0a2c44"/>
+  <rect x="1366" y="782" width="82" height="80" rx="10" fill="#0a2c44"/>
+  <rect x="1276" y="872" width="172" height="76" rx="10" fill="#00b4d8" opacity="0.9"/>
+  <rect x="1292" y="710" width="70" height="8" rx="4" fill="#48cae4"/>
+  <rect x="1292" y="728" width="120" height="6" rx="3" fill="#2f6f8f"/>
+  <rect x="1292" y="744" width="90" height="6" rx="3" fill="#2f6f8f"/>
+  <circle cx="1317" cy="822" r="18" fill="none" stroke="#48cae4" stroke-width="4"/>
+  <path d="M1398 808 v28 M1386 822 h24" stroke="#48cae4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1300 910 h120" stroke="#021018" stroke-width="6" stroke-linecap="round"/>
+  <!-- Fiziksel düğmeler -->
+  <g fill="#0a1628" stroke="#1d3d5e" stroke-width="2">
+    <circle cx="1080" cy="1012" r="16"/>
+    <circle cx="1220" cy="1012" r="22"/>
+    <circle cx="1360" cy="1012" r="16"/>
+  </g>
+
+  </g>
+
+  <!-- Direksiyon simidi -->
+  <g opacity="0.95">
+    <circle cx="420" cy="1000" r="300" fill="none" stroke="#02050b" stroke-width="64"/>
+    <circle cx="420" cy="1000" r="300" fill="none" stroke="#14233a" stroke-width="2" opacity="0.8"/>
+    <path d="M130 1030 Q420 930 710 1030" fill="none" stroke="#02050b" stroke-width="70"/>
+    <circle cx="420" cy="1010" r="80" fill="#040811" stroke="#14233a" stroke-width="2"/>
+  </g>
+  <!-- Gösterge saatleri -->
+  <g fill="none" stroke="#00b4d8" opacity="0.35">
+    <circle cx="330" cy="760" r="58" stroke-width="3"/>
+    <circle cx="510" cy="760" r="58" stroke-width="3"/>
+  </g>
+  <path d="M330 760 L360 725 M510 760 L478 728" stroke="#ff8c42" stroke-width="3" opacity="0.7"/>
+</svg>

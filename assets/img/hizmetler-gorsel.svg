@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 560" font-family="Segoe UI, Roboto, Arial, sans-serif">
+  <defs>
+    <linearGradient id="govde" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1c33"/>
+      <stop offset="0.5" stop-color="#16304f"/>
+      <stop offset="1" stop-color="#0d1c33"/>
+    </linearGradient>
+    <linearGradient id="cam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a3a57"/>
+      <stop offset="1" stop-color="#05192a"/>
+    </linearGradient>
+    <radialGradient id="ic" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00b4d8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#00b4d8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="parla" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+
+  <!-- Zemin halkaları -->
+  <g fill="none" stroke="#00b4d8" opacity="0.12">
+    <ellipse cx="350" cy="280" rx="300" ry="250"/>
+    <ellipse cx="350" cy="280" rx="220" ry="200" stroke-dasharray="4 8"/>
+  </g>
+
+  <!-- Araç (üstten görünüm) -->
+  <g>
+    <path d="M270 70 Q350 40 430 70 Q460 90 462 140 L466 420 Q464 480 430 500 Q350 520 270 500 Q236 480 234 420 L238 140 Q240 90 270 70 Z" fill="url(#govde)" stroke="#2a5478" stroke-width="2"/>
+    <!-- Ön cam -->
+    <path d="M262 150 Q350 125 438 150 L428 205 Q350 190 272 205 Z" fill="url(#cam)" stroke="#1f4a6b" stroke-width="1.5"/>
+    <!-- Arka cam -->
+    <path d="M276 420 Q350 432 424 420 L432 460 Q350 478 268 460 Z" fill="url(#cam)" stroke="#1f4a6b" stroke-width="1.5"/>
+    <!-- Kabin -->
+    <rect x="268" y="210" width="164" height="205" rx="18" fill="#081324" stroke="#1f4a6b" stroke-width="1.5"/>
+    <ellipse cx="350" cy="312" rx="80" ry="100" fill="url(#ic)"/>
+    <!-- Koltuklar -->
+    <g fill="#0f2240" stroke="#244d72" stroke-width="1.5">
+      <rect x="282" y="262" width="56" height="62" rx="12"/>
+      <rect x="362" y="262" width="56" height="62" rx="12"/>
+      <rect x="282" y="346" width="136" height="54" rx="14"/>
+    </g>
+    <!-- Ambiyans çizgisi -->
+    <path d="M276 225 Q350 214 424 225" fill="none" stroke="#00b4d8" stroke-width="3" filter="url(#parla)"/>
+    <path d="M276 225 Q350 214 424 225" fill="none" stroke="#7fe6ff" stroke-width="1.5"/>
+    <!-- Multimedya ekranı -->
+    <rect x="326" y="226" width="48" height="24" rx="4" fill="#00b4d8"/>
+    <!-- Farlar / stoplar -->
+    <path d="M262 92 Q280 80 300 78" stroke="#bfefff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M438 92 Q420 80 400 78" stroke="#bfefff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M262 488 Q280 498 300 500" stroke="#ff4d4d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M438 488 Q420 498 400 500" stroke="#ff4d4d" stroke-width="5" stroke-linecap="round"/>
+    <!-- Hoparlör noktaları -->
+    <g fill="#00b4d8">
+      <circle cx="246" cy="270" r="7"/><circle cx="454" cy="270" r="7"/>
+      <circle cx="246" cy="372" r="7"/><circle cx="454" cy="372" r="7"/>
+    </g>
+    <!-- Kameralar -->
+    <circle cx="350" cy="160" r="7" fill="#fff" stroke="#00b4d8" stroke-width="3"/>
+    <circle cx="350" cy="506" r="7" fill="#fff" stroke="#00b4d8" stroke-width="3"/>
+    <!-- Geri görüş alanı -->
+    <path d="M310 520 L350 506 L390 520 Q350 548 310 520 Z" fill="#00b4d8" opacity="0.25"/>
+  </g>
+
+  <!-- Etiketler -->
+  <g font-size="14" font-weight="600" fill="#ffffff">
+    <!-- Sol -->
+    <path d="M350 160 H160" stroke="#00b4d8" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <rect x="22" y="142" width="140" height="36" rx="18" fill="#0d1729" stroke="#00b4d8" stroke-opacity="0.5"/>
+    <text x="92" y="165" text-anchor="middle">Ön Kamera</text>
+
+    <path d="M246 270 H160" stroke="#00b4d8" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <rect x="22" y="252" width="140" height="36" rx="18" fill="#0d1729" stroke="#00b4d8" stroke-opacity="0.5"/>
+    <text x="92" y="275" text-anchor="middle">Hoparlörler</text>
+
+    <path d="M310 520 H160" stroke="#00b4d8" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <rect x="12" y="502" width="150" height="36" rx="18" fill="#0d1729" stroke="#00b4d8" stroke-opacity="0.5"/>
+    <text x="87" y="525" text-anchor="middle">Geri Görüş</text>
+
+    <!-- Sağ -->
+    <path d="M374 238 H540" stroke="#00b4d8" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <rect x="540" y="220" width="150" height="36" rx="18" fill="#00b4d8"/>
+    <text x="615" y="243" text-anchor="middle" fill="#021018">Multimedya</text>
+
+    <path d="M424 225 Q480 180 540 150" fill="none" stroke="#00b4d8" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <rect x="540" y="132" width="150" height="36" rx="18" fill="#0d1729" stroke="#00b4d8" stroke-opacity="0.5"/>
+    <text x="615" y="155" text-anchor="middle">Ambiyans</text>
+
+    <path d="M454 372 H540" stroke="#00b4d8" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <rect x="540" y="354" width="150" height="36" rx="18" fill="#0d1729" stroke="#00b4d8" stroke-opacity="0.5"/>
+    <text x="615" y="377" text-anchor="middle">Ses Sistemi</text>
+  </g>
+</svg>

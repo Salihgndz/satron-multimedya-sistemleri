@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>İletişim | SATRON Multimedya Sistemleri</title>
+    <meta name="description" content="SATRON Multimedya Sistemleri iletişim: yetkili telefon numaraları, e-posta, Instagram ve hızlı mesaj formu.">
+    <meta name="theme-color" content="#050a15">
+    <link rel="canonical" href="https://satronmultimedyasistemleri.com/iletisim.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="SATRON Multimedya Sistemleri">
+    <meta property="og:title" content="İletişim | SATRON Multimedya Sistemleri">
+    <meta property="og:description" content="Bilgi ve fiyat için hemen arayın, WhatsApp'tan veya e-postayla yazın.">
+    <meta property="og:url" content="https://satronmultimedyasistemleri.com/iletisim.html">
+    <meta property="og:image" content="https://satronmultimedyasistemleri.com/assets/img/og-gorsel.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header class="site-header dolu">
+        <div class="kapsayici header-ic">
+            <a href="index.html" class="logo" aria-label="SATRON ana sayfa">
+                <img src="assets/img/satron-logo.jpg" alt="SATRON Multimedya Sistemleri" class="logo-img">
+                <span class="logo-yazi-metin">SATRON</span>
+            </a>
+
+            <nav id="nav-menu" aria-label="Ana menü">
+                <a href="index.html">ANA SAYFA</a>
+                <a href="yapilan_islemler.html">YAPILAN İŞLEMLER</a>
+                <a href="iletisim.html" aria-current="page">İLETİŞİM</a>
+                <div class="nav-mobil-eylem">
+                    <a class="btn btn-ana" data-link="tel0" href="#yetkili-personel"><i data-ikon="tel"></i>Hemen Ara</a>
+                    <a class="btn btn-cizgi" data-link="wa" href="#yetkili-personel"><i data-ikon="mesaj"></i>WhatsApp</a>
+                </div>
+            </nav>
+
+            <div class="header-eylem">
+                <a class="btn btn-cizgi" data-link="tel0" href="#yetkili-personel"><i data-ikon="tel"></i>Hemen Ara</a>
+                <button class="menu-btn" id="menuToggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav-menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- SAYFA BAŞLIĞI -->
+        <section class="sayfa-hero">
+            <div class="kapsayici sayfa-hero-ic">
+                <div>
+                    <div class="ekmek"><a href="index.html">Ana Sayfa</a><span>/</span><span>İletişim</span></div>
+                    <h1>Bize Ulaşın</h1>
+                    <p>Aracınız için bilgi ve fiyat almak, randevu oluşturmak ya da mevcut sisteminizle ilgili destek almak için bize dilediğiniz yoldan ulaşın.</p>
+                </div>
+                <div class="sayfa-hero-gorsel">
+                    <img src="assets/img/iletisim-gorsel.svg" alt="Telefon, e-posta, mesaj ve konum ile iletişim" width="700" height="560">
+                </div>
+            </div>
+        </section>
+
+        <!-- HIZLI EYLEM BUTONLARI -->
+        <div class="kapsayici">
+            <div class="hizli-eylemler">
+                <a class="hizli-eylem vurgulu" data-link="tel0" href="#yetkili-personel">
+                    <div class="ikon-kutu"><i data-ikon="tel"></i></div>
+                    <div><strong>Hemen Ara</strong><span data-text="tel0">Telefon</span></div>
+                </a>
+                <a class="hizli-eylem" data-link="mail" href="#firma-bilgileri">
+                    <div class="ikon-kutu"><i data-ikon="mail"></i></div>
+                    <div><strong>E-posta Gönder</strong><span>Bize yazın</span></div>
+                </a>
+                <a class="hizli-eylem" data-link="wa" href="#yetkili-personel">
+                    <div class="ikon-kutu"><i data-ikon="mesaj"></i></div>
+                    <div><strong>WhatsApp</strong><span>Mesaj yazın</span></div>
+                </a>
+                <a class="hizli-eylem" data-link="ig" href="https://www.instagram.com/satronmultimedya/">
+                    <div class="ikon-kutu"><i data-ikon="kamera"></i></div>
+                    <div><strong>Instagram</strong><span data-text="instagram">@satronmultimedya</span></div>
+                </a>
+            </div>
+        </div>
+
+        <!-- YETKİLİ PERSONEL (bilgiler config.js > yetkililer listesinden gelir) -->
+        <section class="bolum" id="yetkili-personel">
+            <div class="kapsayici">
+                <div class="bolum-baslik reveal">
+                    <span class="ust-yazi">Yetkili Personel</span>
+                    <h2>Doğrudan yetkililerimizle görüşün</h2>
+                    <p>Tek dokunuşla arayabilir veya WhatsApp'tan yazabilirsiniz.</p>
+                </div>
+                <div class="yetkili-grid" id="yetkililer"></div>
+            </div>
+        </section>
+
+        <!-- FİRMA BİLGİLERİ + HIZLI MESAJ -->
+        <section class="bolum bolum-koyu" id="firma-bilgileri">
+            <div class="kapsayici iletisim-alt">
+
+                <div class="panel reveal">
+                    <h2>Firma Bilgileri</h2>
+                    <p>SATRON Multimedya Sistemleri</p>
+
+                    <div class="bilgi-satir">
+                        <div class="ikon-kutu"><i data-ikon="mail"></i></div>
+                        <div class="bilgi-metin">
+                            <small>E-posta</small>
+                            <a data-link="mail" href="#"><span data-text="email">E-posta</span></a>
+                        </div>
+                        <button class="mini-btn" type="button" data-kopyala="email" aria-label="E-posta adresini kopyala"><i data-ikon="kopya"></i></button>
+                        <a class="mini-btn" data-link="mail" href="#" aria-label="E-posta gönder"><i data-ikon="ok"></i></a>
+                    </div>
+
+                    <div class="bilgi-satir">
+                        <div class="ikon-kutu"><i data-ikon="web"></i></div>
+                        <div class="bilgi-metin">
+                            <small>İnternet Adresi</small>
+                            <a data-link="web" href="https://satronmultimedyasistemleri.com"><span data-text="web">satronmultimedyasistemleri.com</span></a>
+                        </div>
+                        <button class="mini-btn" type="button" data-kopyala="web" aria-label="İnternet adresini kopyala"><i data-ikon="kopya"></i></button>
+                    </div>
+
+                    <div class="bilgi-satir">
+                        <div class="ikon-kutu"><i data-ikon="kamera"></i></div>
+                        <div class="bilgi-metin">
+                            <small>Instagram</small>
+                            <a data-link="ig" href="https://www.instagram.com/satronmultimedya/"><span data-text="instagram">@satronmultimedya</span></a>
+                        </div>
+                        <a class="mini-btn" data-link="ig" href="https://www.instagram.com/satronmultimedya/" aria-label="Instagram profilini aç"><i data-ikon="ok"></i></a>
+                    </div>
+
+                    <div class="bilgi-satir" data-goster="adres">
+                        <div class="ikon-kutu"><i data-ikon="konum"></i></div>
+                        <div class="bilgi-metin">
+                            <small>Adres</small>
+                            <span data-text="adres"></span>
+                        </div>
+                        <a class="mini-btn" data-goster="harita" data-link="harita" href="#" aria-label="Yol tarifi al"><i data-ikon="navigasyon"></i></a>
+                    </div>
+
+                    <div class="bilgi-satir" data-goster="saat">
+                        <div class="ikon-kutu"><i data-ikon="saat"></i></div>
+                        <div class="bilgi-metin">
+                            <small>Çalışma Saatleri</small>
+                            <span data-text="saat"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel reveal">
+                    <h2>Hızlı Mesaj</h2>
+                    <p>Formu doldurun, mesajınız e-posta veya WhatsApp uygulamanız üzerinden hazır olarak açılsın.</p>
+
+                    <form id="mesaj-formu" novalidate>
+                        <div class="form-grid">
+                            <div class="form-alan">
+                                <label for="f-ad">Ad Soyad *</label>
+                                <input id="f-ad" name="ad" type="text" autocomplete="name" required>
+                            </div>
+                            <div class="form-alan">
+                                <label for="f-tel">Telefon</label>
+                                <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="05XX XXX XX XX">
+                            </div>
+                            <div class="form-alan">
+                                <label for="f-arac">Araç (marka / model / yıl)</label>
+                                <input id="f-arac" name="arac" type="text" placeholder="örn. Renault Clio 2018">
+                            </div>
+                            <div class="form-alan">
+                                <label for="f-hizmet">İlgilendiğiniz hizmet</label>
+                                <select id="f-hizmet" name="hizmet">
+                                    <option>Android Multimedya Ekran</option>
+                                    <option>CarPlay &amp; Android Auto</option>
+                                    <option>Geri Görüş Kamerası / Park Sensörü</option>
+                                    <option>Ses Sistemi</option>
+                                    <option>Araç İçi Kamera</option>
+                                    <option>Direksiyon Kumandası</option>
+                                    <option>Ambiyans Aydınlatma</option>
+                                    <option>Yazılım / Arıza</option>
+                                    <option>Diğer</option>
+                                </select>
+                            </div>
+                            <div class="form-alan tam">
+                                <label for="f-mesaj">Mesajınız *</label>
+                                <textarea id="f-mesaj" name="mesaj" required placeholder="Aracınız ve isteğiniz hakkında kısaca bilgi verin."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-butonlar">
+                            <button class="btn btn-ana" type="submit" value="mail"><i data-ikon="mail"></i>E-posta ile Gönder</button>
+                            <button class="btn btn-cizgi" type="submit" value="wa"><i data-ikon="mesaj"></i>WhatsApp ile Gönder</button>
+                        </div>
+                        <p class="form-not">Bilgileriniz sitemizde saklanmaz; mesajınız kendi e-posta veya WhatsApp uygulamanız üzerinden doğrudan firmamıza iletilir.</p>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ALT BİLGİ -->
+    <footer class="site-footer">
+        <div class="kapsayici">
+            <div class="footer-grid">
+                <div class="footer-marka">
+                    <a href="index.html" class="logo" aria-label="SATRON ana sayfa">
+                        <img src="assets/img/satron-logo.jpg" alt="SATRON Multimedya Sistemleri" class="logo-img">
+                        <span class="logo-yazi-metin">SATRON</span>
+                    </a>
+                    <p>Araç içi multimedya, kamera ve ses sistemlerinde araca özel montaj ve uygulama.</p>
+                </div>
+                <div>
+                    <h4>Sayfalar</h4>
+                    <ul class="footer-liste">
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="yapilan_islemler.html">Yapılan İşlemler</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>İletişim</h4>
+                    <ul class="footer-liste">
+                        <li><a data-link="tel0" href="#yetkili-personel"><i data-ikon="tel"></i><span data-text="tel0">Telefon</span></a></li>
+                        <li><a data-link="tel1" href="#yetkili-personel"><i data-ikon="tel"></i><span data-text="tel1">Telefon</span></a></li>
+                        <li><a data-link="mail" href="#firma-bilgileri"><i data-ikon="mail"></i><span data-text="email">E-posta</span></a></li>
+                        <li><a data-link="ig" href="https://www.instagram.com/satronmultimedya/"><i data-ikon="kamera"></i><span data-text="instagram">@satronmultimedya</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-alt">
+                <span>© <span data-text="yil">2026</span> SATRON Multimedya Sistemleri. Tüm hakları saklıdır.</span>
+                <span data-text="web">satronmultimedyasistemleri.com</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBİL HIZLI İLETİŞİM ÇUBUĞU -->
+    <nav class="mobil-bar" aria-label="Hızlı iletişim">
+        <a class="ana" data-link="tel0" href="#yetkili-personel"><i data-ikon="tel"></i>Ara</a>
+        <a data-link="wa" href="#yetkili-personel"><i data-ikon="mesaj"></i>WhatsApp</a>
+        <a data-link="mail" href="#firma-bilgileri"><i data-ikon="mail"></i>E-posta</a>
+    </nav>
+
+</body>
+</html>

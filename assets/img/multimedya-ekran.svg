@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Segoe UI, Roboto, Arial, sans-serif">
+  <defs>
+    <linearGradient id="arka" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1a30"/>
+      <stop offset="1" stop-color="#040811"/>
+    </linearGradient>
+    <linearGradient id="ekr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07263d"/>
+      <stop offset="1" stop-color="#020d19"/>
+    </linearGradient>
+    <linearGradient id="kutu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e3754"/>
+      <stop offset="1" stop-color="#0a2840"/>
+    </linearGradient>
+    <radialGradient id="hale" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00b4d8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#00b4d8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blr" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#arka)"/>
+  <ellipse cx="400" cy="300" rx="380" ry="260" fill="url(#hale)"/>
+  <!-- Panel çizgisi ve ambiyans ışığı -->
+  <path d="M0 520 Q400 470 800 520" fill="none" stroke="#00b4d8" stroke-width="8" opacity="0.5" filter="url(#blr)"/>
+  <path d="M0 520 Q400 470 800 520 L800 600 L0 600 Z" fill="#03060d"/>
+  <path d="M0 520 Q400 470 800 520" fill="none" stroke="#7fe6ff" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- Çerçeve -->
+  <rect x="90" y="70" width="620" height="390" rx="28" fill="#010409" stroke="#1d3d5e" stroke-width="3"/>
+  <rect x="112" y="92" width="576" height="346" rx="16" fill="url(#ekr)"/>
+
+  <!-- Durum çubuğu -->
+  <text x="134" y="124" fill="#a9b6cc" font-size="15" font-weight="600">14:32</text>
+  <g fill="#48cae4">
+    <rect x="610" y="112" width="4" height="10" rx="1"/><rect x="617" y="108" width="4" height="14" rx="1"/><rect x="624" y="104" width="4" height="18" rx="1"/>
+    <rect x="638" y="108" width="28" height="14" rx="3" fill="none" stroke="#48cae4" stroke-width="2"/><rect x="641" y="111" width="18" height="8" rx="1"/>
+  </g>
+
+  <!-- Harita kutusu -->
+  <rect x="132" y="142" width="300" height="276" rx="14" fill="#041a2b"/>
+  <g stroke="#0d3550" stroke-width="2">
+    <path d="M132 210 H432 M132 300 H432 M132 370 H432 M200 142 V418 M300 142 V418 M380 142 V418"/>
+  </g>
+  <path d="M160 400 C200 330 250 350 270 290 S350 200 400 170" fill="none" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="160" cy="400" r="10" fill="#fff"/>
+  <circle cx="400" cy="170" r="10" fill="#00b4d8" stroke="#fff" stroke-width="3"/>
+  <rect x="146" y="156" width="150" height="38" rx="10" fill="#020d19" opacity="0.85"/>
+  <text x="160" y="181" fill="#fff" font-size="15" font-weight="600">Navigasyon</text>
+
+  <!-- Müzik kutusu -->
+  <rect x="448" y="142" width="220" height="132" rx="14" fill="url(#kutu)"/>
+  <rect x="464" y="158" width="62" height="62" rx="10" fill="#00b4d8"/>
+  <path d="M488 202 v-28 l20 -4 v28" fill="none" stroke="#021018" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="484" cy="203" r="5" fill="#021018"/><circle cx="504" cy="199" r="5" fill="#021018"/>
+  <text x="540" y="180" fill="#fff" font-size="15" font-weight="600">Müzik</text>
+  <rect x="540" y="192" width="100" height="6" rx="3" fill="#2f6f8f"/>
+  <rect x="464" y="240" width="188" height="5" rx="2.5" fill="#1b4c69"/>
+  <rect x="464" y="240" width="110" height="5" rx="2.5" fill="#48cae4"/>
+
+  <!-- Telefon kutusu -->
+  <rect x="448" y="286" width="104" height="132" rx="14" fill="url(#kutu)"/>
+  <path d="M482 322h10l5 12-6 4a24 24 0 0 0 11 11l4-6 12 5v10a4 4 0 0 1-4 4 36 36 0 0 1-36-36 4 4 0 0 1 4-4z" fill="none" stroke="#48cae4" stroke-width="3" stroke-linejoin="round"/>
+  <text x="500" y="398" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">Telefon</text>
+
+  <!-- Kamera kutusu -->
+  <rect x="564" y="286" width="104" height="132" rx="14" fill="url(#kutu)"/>
+  <path d="M590 350 a26 26 0 0 1 52 0" fill="none" stroke="#48cae4" stroke-width="3"/>
+  <path d="M602 350 a14 14 0 0 1 28 0" fill="none" stroke="#48cae4" stroke-width="3"/>
+  <circle cx="616" cy="350" r="3.5" fill="#48cae4"/>
+  <text x="616" y="398" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">Kamera</text>
+
+  <!-- Fiziksel düğmeler -->
+  <g fill="#0a1628" stroke="#1d3d5e" stroke-width="2">
+    <circle cx="300" cy="488" r="14"/><circle cx="400" cy="488" r="20"/><circle cx="500" cy="488" r="14"/>
+  </g>
+</svg>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SATRON Multimedya Sistemleri | Araç Multimedya, CarPlay, Kamera ve Ses Sistemleri</title>
+    <meta name="description" content="SATRON Multimedya Sistemleri: Android multimedya ekran, Apple CarPlay ve Android Auto, geri görüş kamerası, araç içi kamera, ses sistemi ve ambiyans aydınlatma uygulamaları.">
+    <meta name="theme-color" content="#050a15">
+    <link rel="canonical" href="https://satronmultimedyasistemleri.com/">
+
+    <!-- WhatsApp / sosyal medya paylaşım önizlemesi -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="SATRON Multimedya Sistemleri">
+    <meta property="og:title" content="SATRON Multimedya Sistemleri">
+    <meta property="og:description" content="Aracınıza yeni nesil multimedya: ekran, CarPlay & Android Auto, kamera ve ses sistemleri.">
+    <meta property="og:url" content="https://satronmultimedyasistemleri.com/">
+    <meta property="og:image" content="https://satronmultimedyasistemleri.com/assets/img/og-gorsel.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- AÇILIŞ EKRANI (yalnızca ilk ziyarette kısa süre görünür) -->
+    <div id="loader" aria-hidden="true">
+        <div class="loading-text">SİSTEM BAŞLATILIYOR</div>
+        <div class="loading-bar"></div>
+    </div>
+
+    <!-- ÜST MENÜ -->
+    <header class="site-header">
+        <div class="kapsayici header-ic">
+            <a href="index.html" class="logo" aria-label="SATRON ana sayfa">
+                <img src="assets/img/satron-logo.jpg" alt="SATRON Multimedya Sistemleri" class="logo-img">
+                <span class="logo-yazi-metin">SATRON</span>
+            </a>
+
+            <nav id="nav-menu" aria-label="Ana menü">
+                <a href="index.html" aria-current="page">ANA SAYFA</a>
+                <a href="yapilan_islemler.html">YAPILAN İŞLEMLER</a>
+                <a href="iletisim.html">İLETİŞİM</a>
+                <div class="nav-mobil-eylem">
+                    <a class="btn btn-ana" data-link="tel0" href="iletisim.html"><i data-ikon="tel"></i>Hemen Ara</a>
+                    <a class="btn btn-cizgi" data-link="wa" href="iletisim.html"><i data-ikon="mesaj"></i>WhatsApp</a>
+                </div>
+            </nav>
+
+            <div class="header-eylem">
+                <a class="btn btn-cizgi" data-link="tel0" href="iletisim.html"><i data-ikon="tel"></i>Hemen Ara</a>
+                <button class="menu-btn" id="menuToggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav-menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO: video tam ekran, üzerinde yazı yok -->
+        <section class="hero">
+            <video id="hero-video" autoplay muted loop playsinline preload="auto"
+                   poster="assets/img/hero-poster.svg"
+                   data-src-masaustu="assets/video/hero-yatay.mp4"
+                   data-src-mobil="assets/video/hero-dikey.mp4"></video>
+
+            <button id="sound-btn" type="button" aria-pressed="false"><i data-ikon="sesKapali"></i><span>Sesi Aç</span></button>
+            <a class="kaydir-isaret" href="#tanitim" aria-label="Aşağı kaydır"></a>
+        </section>
+
+        <!-- TANITIM YAZISI: videonun hemen altında -->
+        <section class="hero-alt" id="tanitim">
+            <div class="kapsayici hero-icerik">
+                <div>
+                    <span class="ust-yazi">Araç İçi Teknoloji</span>
+                    <h1>Aracınıza <span class="vurgu">yeni nesil</span> multimedya deneyimi</h1>
+                </div>
+                <div>
+                    <p>Android multimedya ekran, CarPlay &amp; Android Auto, geri görüş kamerası ve ses sistemi uygulamalarında aracınıza özel, temiz ve orijinal görünümlü montaj.</p>
+                    <div class="buton-satir">
+                        <a class="btn btn-ana btn-buyuk" href="yapilan_islemler.html">Yapılan İşlemler <i data-ikon="ok"></i></a>
+                        <a class="btn btn-koyu btn-buyuk" data-link="wa" href="iletisim.html"><i data-ikon="mesaj"></i>Fiyat Bilgisi Al</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HİZMETLER ÖZETİ -->
+        <section class="bolum" id="hizmetler">
+            <div class="kapsayici">
+                <div class="bolum-baslik reveal">
+                    <span class="ust-yazi">Hizmetlerimiz</span>
+                    <h2>Aracınızda neler yapıyoruz?</h2>
+                    <p>Multimedya ekrandan ses sistemine, aracınızın teknolojisini yenileyen tüm uygulamalar tek adreste.</p>
+                </div>
+
+                <div class="kart-grid uc">
+                    <article class="hizmet-kart reveal">
+                        <div class="ikon-kutu"><i data-ikon="ekran"></i></div>
+                        <h3>Android Multimedya Ekran</h3>
+                        <p>Aracınıza özel çerçeve ve soketlerle, orijinal görünümü bozmadan büyük ekranlı multimedya sistemi.</p>
+                        <a class="kart-link" href="yapilan_islemler.html#multimedya-ekran">Detaylı bilgi <i data-ikon="ok"></i></a>
+                    </article>
+                    <article class="hizmet-kart reveal">
+                        <div class="ikon-kutu"><i data-ikon="baglanti"></i></div>
+                        <h3>CarPlay &amp; Android Auto</h3>
+                        <p>Telefonunuzu ekrana bağlayın; harita, müzik ve aramaları güvenle ekrandan yönetin.</p>
+                        <a class="kart-link" href="yapilan_islemler.html#carplay">Detaylı bilgi <i data-ikon="ok"></i></a>
+                    </article>
+                    <article class="hizmet-kart reveal">
+                        <div class="ikon-kutu"><i data-ikon="park"></i></div>
+                        <h3>Geri Görüş Kamerası</h3>
+                        <p>Geri vitese taktığınız anda ekranda net görüntü ve park yardım çizgileri.</p>
+                        <a class="kart-link" href="yapilan_islemler.html#geri-gorus">Detaylı bilgi <i data-ikon="ok"></i></a>
+                    </article>
+                    <article class="hizmet-kart reveal">
+                        <div class="ikon-kutu"><i data-ikon="hoparlor"></i></div>
+                        <h3>Ses Sistemi</h3>
+                        <p>Hoparlör, amfi ve subwoofer uygulamalarıyla aracınızda daha güçlü ve dengeli ses.</p>
+                        <a class="kart-link" href="yapilan_islemler.html#ses-sistemi">Detaylı bilgi <i data-ikon="ok"></i></a>
+                    </article>
+                    <article class="hizmet-kart reveal">
+                        <div class="ikon-kutu"><i data-ikon="dashcam"></i></div>
+                        <h3>Araç İçi Kamera</h3>
+                        <p>Ön ve arka kayıt yapan kameralar, görünmeyen ve düzenli kablolama ile.</p>
+                        <a class="kart-link" href="yapilan_islemler.html#arac-kamera">Detaylı bilgi <i data-ikon="ok"></i></a>
+                    </article>
+                    <article class="hizmet-kart reveal">
+                        <div class="ikon-kutu"><i data-ikon="isik"></i></div>
+                        <h3>Ambiyans Aydınlatma</h3>
+                        <p>Konsol, kapı ve torpidoda renk seçenekli iç aydınlatma ile premium bir kabin.</p>
+                        <a class="kart-link" href="yapilan_islemler.html#ambiyans">Detaylı bilgi <i data-ikon="ok"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEDEN SATRON -->
+        <section class="bolum bolum-koyu">
+            <div class="kapsayici bolunmus">
+                <div class="bolunmus-gorsel reveal">
+                    <img src="assets/img/multimedya-ekran.svg" alt="Araç multimedya ekranı arayüzü: navigasyon, müzik, telefon ve kamera" width="800" height="600" loading="lazy">
+                </div>
+                <div class="reveal">
+                    <span class="ust-yazi">Neden SATRON?</span>
+                    <h2 class="baslik-h2">Fabrika çıkışı gibi görünen, size özel bir sistem</h2>
+                    <p class="soluk">Her aracın yapısı farklıdır. Bu yüzden önce aracınızı ve ihtiyacınızı dinliyor, ardından en uygun çözümü öneriyoruz.</p>
+
+                    <div class="ozellik-liste">
+                        <div class="ozellik">
+                            <div class="ikon-kutu"><i data-ikon="arac"></i></div>
+                            <div>
+                                <h3>Araca özel uyum</h3>
+                                <p>Modelinize uygun çerçeve ve bağlantı soketleriyle orijinal görünüm korunur.</p>
+                            </div>
+                        </div>
+                        <div class="ozellik">
+                            <div class="ikon-kutu"><i data-ikon="kablo"></i></div>
+                            <div>
+                                <h3>Temiz ve düzenli işçilik</h3>
+                                <p>Kablolar gizli ve düzenli çekilir; mümkün olan her araçta tak-çalıştır bağlantı tercih edilir.</p>
+                            </div>
+                        </div>
+                        <div class="ozellik">
+                            <div class="ikon-kutu"><i data-ikon="direksiyon"></i></div>
+                            <div>
+                                <h3>Mevcut fonksiyonlar korunur</h3>
+                                <p>Uyumlu araçlarda direksiyon kumandası ve geri görüş kamerası yeni sisteme aktarılır.</p>
+                            </div>
+                        </div>
+                        <div class="ozellik">
+                            <div class="ikon-kutu"><i data-ikon="kalkan"></i></div>
+                            <div>
+                                <h3>Teslim sonrası destek</h3>
+                                <p>Sistemi kullanımı anlatılarak teslim ediyoruz; sorularınız için bir telefon kadar yakınız.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NASIL ÇALIŞIYORUZ -->
+        <section class="bolum">
+            <div class="kapsayici">
+                <div class="bolum-baslik orta reveal">
+                    <span class="ust-yazi">Süreç</span>
+                    <h2>4 adımda yeni sisteminiz hazır</h2>
+                </div>
+                <div class="adimlar">
+                    <div class="adim reveal">
+                        <h3>Bize ulaşın</h3>
+                        <p>Aracınızın marka, model ve yılını iletin; ihtiyacınızı birlikte netleştirelim.</p>
+                    </div>
+                    <div class="adim reveal">
+                        <h3>Doğru sistemi seçelim</h3>
+                        <p>Aracınıza ve bütçenize uygun ekran, kamera veya ses çözümünü önerelim.</p>
+                    </div>
+                    <div class="adim reveal">
+                        <h3>Montaj</h3>
+                        <p>Uygulamayı aracınıza özel parçalarla, temiz işçilikle yapalım.</p>
+                    </div>
+                    <div class="adim reveal">
+                        <h3>Test ve teslim</h3>
+                        <p>Tüm fonksiyonları test edip kullanımını anlatarak aracınızı teslim edelim.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARKALAR -->
+        <section class="bolum bolum-koyu">
+            <div class="kapsayici">
+                <div class="bolum-baslik orta reveal">
+                    <span class="ust-yazi">Markalar</span>
+                    <h2>Hizmet verdiğimiz markalardan bazıları</h2>
+                </div>
+            </div>
+            <div class="marka-kayan" data-markalar="kayan"></div>
+            <p class="marka-not">Listede aracınızı göremediniz mi? Bize yazın, uygun çözümü birlikte bulalım.</p>
+        </section>
+
+        <!-- CTA -->
+        <section class="bolum">
+            <div class="kapsayici">
+                <div class="cta-bant reveal">
+                    <div>
+                        <h2>Aracınız için en uygun sistemi birlikte seçelim</h2>
+                        <p>Fiyat ve uygunluk bilgisi için hemen arayın ya da WhatsApp'tan aracınızın bilgilerini gönderin.</p>
+                    </div>
+                    <div class="buton-satir">
+                        <a class="btn btn-ana btn-buyuk" data-link="tel0" href="iletisim.html"><i data-ikon="tel"></i>Hemen Ara</a>
+                        <a class="btn btn-koyu btn-buyuk" data-link="wa" href="iletisim.html"><i data-ikon="mesaj"></i>WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ALT BİLGİ -->
+    <footer class="site-footer">
+        <div class="kapsayici">
+            <div class="footer-grid">
+                <div class="footer-marka">
+                    <a href="index.html" class="logo" aria-label="SATRON ana sayfa">
+                        <img src="assets/img/satron-logo.jpg" alt="SATRON Multimedya Sistemleri" class="logo-img">
+                        <span class="logo-yazi-metin">SATRON</span>
+                    </a>
+                    <p>Araç içi multimedya, kamera ve ses sistemlerinde araca özel montaj ve uygulama.</p>
+                </div>
+                <div>
+                    <h4>Sayfalar</h4>
+                    <ul class="footer-liste">
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="yapilan_islemler.html">Yapılan İşlemler</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>İletişim</h4>
+                    <ul class="footer-liste">
+                        <li><a data-link="tel0" href="iletisim.html"><i data-ikon="tel"></i><span data-text="tel0">Telefon</span></a></li>
+                        <li><a data-link="tel1" href="iletisim.html"><i data-ikon="tel"></i><span data-text="tel1">Telefon</span></a></li>
+                        <li><a data-link="mail" href="iletisim.html"><i data-ikon="mail"></i><span data-text="email">E-posta</span></a></li>
+                        <li><a data-link="ig" href="https://www.instagram.com/satronmultimedya/"><i data-ikon="kamera"></i><span data-text="instagram">@satronmultimedya</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-alt">
+                <span>© <span data-text="yil">2026</span> SATRON Multimedya Sistemleri. Tüm hakları saklıdır.</span>
+                <span data-text="web">satronmultimedyasistemleri.com</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBİL HIZLI İLETİŞİM ÇUBUĞU (yalnızca telefonda görünür) -->
+    <nav class="mobil-bar" aria-label="Hızlı iletişim">
+        <a class="ana" data-link="tel0" href="iletisim.html"><i data-ikon="tel"></i>Ara</a>
+        <a data-link="wa" href="iletisim.html"><i data-ikon="mesaj"></i>WhatsApp</a>
+        <a data-link="mail" href="iletisim.html"><i data-ikon="mail"></i>E-posta</a>
+    </nav>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://satronmultimedyasistemleri.com/sitemap.xml
