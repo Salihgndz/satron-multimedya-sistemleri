@@ -44,7 +44,11 @@
         sesAcik: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
         sesKapali: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/>',
         oynat: '<path d="M7 4v16l13-8z"/>',
-        arac: '<path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/><circle cx="7" cy="16" r="1.3"/><circle cx="17" cy="16" r="1.3"/>'
+        arac: '<path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/><circle cx="7" cy="16" r="1.3"/><circle cx="17" cy="16" r="1.3"/>',
+        filtre: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+        kapat: '<path d="M6 6l12 12M18 6 6 18"/>',
+        sol: '<path d="M15 5l-7 7 7 7"/>',
+        sag: '<path d="M9 5l7 7-7 7"/>'
     };
     const ikonSvg = (ad) =>
         '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
@@ -149,57 +153,324 @@
         });
     }
 
-    /* ---------------- ÖRNEK İŞLER (VİDEO GALERİSİ) ---------------- */
-    function isleriCiz() {
-        const grid = $("#isler-grid");
-        const filtre = $("#isler-filtre");
-        if (!grid) return;
-        const isler = C.isler || [];
+    /* ---------------- ÖRNEK İŞLER: YANA KAYDIRMALI GALERİ + FİLTRE ---------------- */
+    // Video listesi assets/js/isler.js (videolari_guncelle.py üretir), katalog assets/js/araclar.js
+    function scriptYukle(src) {
+        return new Promise((ok) => {
+            const s = document.createElement("script");
+            s.src = src;
+            s.onload = () => ok(true);
+            s.onerror = () => ok(false);
+            document.head.appendChild(s);
+        });
+    }
 
-        // Liste boşsa: filtreyi gizle, "yakında" kartı göster
+    const trSirala = (a, b) => String(a).localeCompare(String(b), "tr", { numeric: true, sensitivity: "base" });
+
+    function isleriCiz() {
+        const serit = $("#isler-grid");
+        const arac = $("#isler-filtre");
+        if (!serit) return;
+        Promise.all([scriptYukle("assets/js/araclar.js"), scriptYukle("assets/js/isler.js")]).then(() => galeriKur(serit, arac));
+    }
+
+    function galeriKur(serit, arac) {
+        const KAT = window.SATRON_ARACLAR || { markalar: {}, islemler: [] };
+        const isler = (Array.isArray(window.SATRON_ISLER) && window.SATRON_ISLER.length ? window.SATRON_ISLER : (C.isler || []))
+            .map((i) => ({
+                marka: i.marka || "",
+                model: i.model || "",
+                baslik: i.baslik || i.model || "",
+                islem: i.islem || "",
+                video: i.video,
+                poster: i.poster || ""
+            }));
+
+        serit.className = "is-serit";
+        serit.setAttribute("tabindex", "0");
+        serit.setAttribute("aria-label", "Atölye çalışmaları, yana kaydırın");
+
+        // Hiç video yoksa: "yakında" kartı
         if (isler.length === 0) {
-            if (filtre) filtre.hidden = true;
-            grid.innerHTML =
-                '<div class="is-bos reveal">' + ikonSvg("dashcam") +
+            if (arac) arac.hidden = true;
+            serit.className = "is-grid";
+            serit.innerHTML =
+                '<div class="is-bos">' + ikonSvg("dashcam") +
                 "<h3>Yeni uygulama videolarımız hazırlanıyor</h3>" +
                 "<p>Çok yakında burada olacak. Bu sürede çalışmalarımızı Instagram hesabımızdan takip edebilirsiniz.</p>" +
                 "</div>";
             return;
         }
 
-        if (filtre) {
-            const markalar = ["Tümü"].concat(Array.from(new Set(isler.map((i) => i.marka))));
-            filtre.innerHTML = markalar.map((m, i) =>
-                '<button type="button" class="filtre-btn' + (i === 0 ? " aktif" : "") + '" data-filtre="' + esc(m) + '">' + esc(m) + "</button>"
-            ).join("");
-            filtre.addEventListener("click", (e) => {
-                const b = e.target.closest(".filtre-btn");
-                if (!b) return;
-                $$(".filtre-btn", filtre).forEach((x) => x.classList.toggle("aktif", x === b));
-                const f = b.dataset.filtre;
-                $$(".is-kart", grid).forEach((k) => {
-                    k.hidden = !(f === "Tümü" || k.dataset.marka === f);
-                });
-            });
+        // --- Katalog: tüm markalar + videolardaki markalar ---
+        const markaModelleri = {};
+        Object.keys(KAT.markalar || {}).forEach((m) => { markaModelleri[m] = new Set(KAT.markalar[m]); });
+        isler.forEach((i) => {
+            if (!markaModelleri[i.marka]) markaModelleri[i.marka] = new Set();
+            if (i.model) markaModelleri[i.marka].add(i.model);
+        });
+        const tumMarkalar = Object.keys(markaModelleri).sort(trSirala);
+        const tumIslemler = Array.from(new Set((KAT.islemler || []).concat(isler.map((i) => i.islem)).filter(Boolean)));
+
+        const uygun = (i, f) =>
+            (!f.marka || i.marka === f.marka) &&
+            (!f.model || i.model === f.model) &&
+            (!f.islem || i.islem === f.islem);
+        const say = (f) => isler.filter((i) => uygun(i, f)).length;
+
+        let secim = { marka: "", model: "", islem: "" };   // uygulanmış filtre
+        let taslak = { ...secim };                          // paneldeki seçim
+        let aktifSekme = "marka";
+
+        // --- Üst çubuk + panel iskeleti ---
+        arac.className = "isler-arac";
+        arac.removeAttribute("role");
+        arac.innerHTML =
+            '<div class="arac-sol">' +
+                '<button type="button" class="btn btn-cizgi filtre-ac" aria-expanded="false" aria-controls="filtre-panel">' +
+                    ikonSvg("filtre") + "<span>Filtrele</span><b class=\"rozet\" hidden></b></button>" +
+                '<div class="aktif-filtreler"></div>' +
+            "</div>" +
+            '<div class="arac-sag">' +
+                '<span class="sonuc-sayisi" aria-live="polite"></span>' +
+                '<button type="button" class="ok-btn" data-yon="-1" aria-label="Önceki çalışmalar">' + ikonSvg("sol") + "</button>" +
+                '<button type="button" class="ok-btn" data-yon="1" aria-label="Sonraki çalışmalar">' + ikonSvg("sag") + "</button>" +
+            "</div>";
+
+        const panel = document.createElement("div");
+        panel.className = "filtre-panel";
+        panel.id = "filtre-panel";
+        panel.hidden = true;
+        panel.innerHTML =
+            '<div class="panel-ust"><strong>Çalışmaları filtrele</strong>' +
+                '<button type="button" class="panel-kapat" aria-label="Kapat">' + ikonSvg("kapat") + "</button></div>" +
+            '<div class="panel-sekmeler" role="tablist">' +
+                '<button type="button" role="tab" data-sekme="marka">Marka<small></small></button>' +
+                '<button type="button" role="tab" data-sekme="model">Model<small></small></button>' +
+                '<button type="button" role="tab" data-sekme="islem">İşlem<small></small></button>' +
+            "</div>" +
+            '<div class="panel-sutunlar">' +
+                '<div class="sutun" data-sutun="marka"><div class="sutun-baslik">Marka</div><ul class="secenekler" role="listbox" aria-label="Marka"></ul></div>' +
+                '<div class="sutun" data-sutun="model"><div class="sutun-baslik">Model</div><ul class="secenekler" role="listbox" aria-label="Model"></ul></div>' +
+                '<div class="sutun" data-sutun="islem"><div class="sutun-baslik">İşlem</div><ul class="secenekler" role="listbox" aria-label="İşlem"></ul></div>' +
+            "</div>" +
+            '<div class="panel-alt">' +
+                '<button type="button" class="btn btn-koyu panel-temizle">Temizle</button>' +
+                '<button type="button" class="btn btn-ana panel-uygula"></button>' +
+            "</div>";
+        arac.after(panel);
+        const perde = document.createElement("div");
+        perde.className = "filtre-perde";
+        perde.hidden = true;
+        document.body.appendChild(perde);
+
+        const acBtn = $(".filtre-ac", arac);
+
+        // --- Seçenek listeleri ---
+        function secenek(deger, etiket, adet, secili, pasif) {
+            return '<li><button type="button" role="option" class="secenek' + (secili ? " secili" : "") + (adet === 0 ? " bos" : "") + '"' +
+                ' data-deger="' + esc(deger) + '" aria-selected="' + secili + '"' + (pasif ? " disabled" : "") + ">" +
+                "<span>" + esc(etiket) + "</span>" +
+                (adet !== null ? '<em class="adet">' + (adet > 0 ? adet + " video" : "—") + "</em>" : "") +
+                "</button></li>";
         }
 
-        grid.innerHTML = isler.map((i) =>
-            '<article class="is-kart reveal" data-marka="' + esc(i.marka) + '">' +
-                '<div class="is-medya">' +
-                    '<video controls playsinline preload="metadata"' + (i.poster ? ' poster="' + esc(i.poster) + '"' : "") +
-                        ' src="' + esc(i.video) + '#t=0.1"></video>' +
-                    '<div class="is-yok">' + ikonSvg("oynat") + "<span>Video yakında eklenecek</span></div>" +
-                "</div>" +
-                '<div class="is-bilgi"><span class="is-marka">' + esc(i.marka) + "</span><h3>" + esc(i.baslik) + "</h3></div>" +
-            "</article>"
-        ).join("");
+        function paneliCiz() {
+            const mListe = $('[data-sutun="marka"] .secenekler', panel);
+            mListe.innerHTML = secenek("", "Tüm markalar", say({ ...taslak, marka: "", model: "" }), !taslak.marka) +
+                tumMarkalar.map((m) => secenek(m, m, say({ marka: m, model: "", islem: taslak.islem }), taslak.marka === m)).join("");
 
-        // Dosya bulunamazsa şık bir yer tutucu göster
-        $$(".is-kart video", grid).forEach((v) => {
-            v.addEventListener("error", () => v.closest(".is-medya").classList.add("video-yok"));
-            // Bir video oynarken diğerlerini durdur
-            v.addEventListener("play", () => $$(".is-kart video", grid).forEach((o) => o !== v && o.pause()));
+            const moSutun = $('[data-sutun="model"]', panel);
+            const moListe = $(".secenekler", moSutun);
+            if (!taslak.marka) {
+                moSutun.classList.add("kilitli");
+                moListe.innerHTML = '<li class="kilit-not">' + ikonSvg("arac") + "<span>Model seçmek için önce marka seçin.</span></li>";
+            } else {
+                moSutun.classList.remove("kilitli");
+                const modeller = Array.from(markaModelleri[taslak.marka] || []).sort(trSirala);
+                moListe.innerHTML = secenek("", "Tüm " + taslak.marka + " modelleri", say({ ...taslak, model: "" }), !taslak.model) +
+                    modeller.map((mo) => secenek(mo, mo, say({ ...taslak, model: mo }), taslak.model === mo)).join("");
+            }
+
+            const iListe = $('[data-sutun="islem"] .secenekler', panel);
+            iListe.innerHTML = secenek("", "Tüm işlemler", say({ ...taslak, islem: "" }), !taslak.islem) +
+                tumIslemler.map((is) => secenek(is, is, say({ ...taslak, islem: is }), taslak.islem === is)).join("");
+
+            // Sekmeler (telefon görünümü)
+            $$(".panel-sekmeler [data-sekme]", panel).forEach((b) => {
+                const k = b.dataset.sekme;
+                b.classList.toggle("aktif", k === aktifSekme);
+                b.setAttribute("aria-selected", String(k === aktifSekme));
+                b.disabled = k === "model" && !taslak.marka;
+                $("small", b).textContent = taslak[k] || "";
+            });
+            $$(".sutun", panel).forEach((s) => s.classList.toggle("aktif", s.dataset.sutun === aktifSekme));
+
+            const n = say(taslak);
+            const u = $(".panel-uygula", panel);
+            u.textContent = n > 0 ? n + " çalışmayı göster" : "Sonucu göster";
+        }
+
+        panel.addEventListener("click", (e) => {
+            const sek = e.target.closest("[data-sekme]");
+            if (sek && !sek.disabled) { aktifSekme = sek.dataset.sekme; paneliCiz(); return; }
+            const b = e.target.closest(".secenek");
+            if (!b || b.disabled) return;
+            const tur = b.closest(".sutun").dataset.sutun;
+            const deger = b.dataset.deger;
+            if (tur === "marka") {
+                if (taslak.marka !== deger) taslak.model = "";
+                taslak.marka = deger;
+                if (deger) aktifSekme = "model";
+            } else if (tur === "model") {
+                taslak.model = deger;
+                aktifSekme = "islem";
+            } else {
+                taslak.islem = deger;
+            }
+            const kaydirma = $$(".secenekler", panel).map((l) => l.scrollTop);
+            paneliCiz();
+            $$(".secenekler", panel).forEach((l, i) => { l.scrollTop = kaydirma[i]; });
         });
+
+        function paneliAc() {
+            taslak = { ...secim };
+            aktifSekme = "marka";
+            paneliCiz();
+            panel.hidden = false;
+            perde.hidden = false;
+            acBtn.setAttribute("aria-expanded", "true");
+            document.body.classList.add("filtre-acik");
+            const secili = $('[data-sutun="marka"] .secili', panel);
+            if (secili) secili.scrollIntoView({ block: "nearest" });
+        }
+        function paneliKapat() {
+            panel.hidden = true;
+            perde.hidden = true;
+            acBtn.setAttribute("aria-expanded", "false");
+            document.body.classList.remove("filtre-acik");
+        }
+        acBtn.addEventListener("click", () => (panel.hidden ? paneliAc() : paneliKapat()));
+        $(".panel-kapat", panel).addEventListener("click", paneliKapat);
+        perde.addEventListener("click", paneliKapat);
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) paneliKapat(); });
+        document.addEventListener("click", (e) => {
+            // composedPath: tıklanan seçenek yeniden çizilip sayfadan kalksa bile panelin içinde sayılır
+            const yol = e.composedPath ? e.composedPath() : [];
+            if (panel.hidden || yol.includes(panel) || yol.includes(acBtn)) return;
+            if (window.matchMedia("(min-width: 769px)").matches) paneliKapat();
+        });
+        $(".panel-temizle", panel).addEventListener("click", () => { taslak = { marka: "", model: "", islem: "" }; aktifSekme = "marka"; paneliCiz(); });
+        $(".panel-uygula", panel).addEventListener("click", () => { secim = { ...taslak }; paneliKapat(); seridiCiz(); });
+
+        // --- Aktif filtre etiketleri ---
+        function etiketleriCiz() {
+            const kutu = $(".aktif-filtreler", arac);
+            const parca = [];
+            if (secim.marka) parca.push(["marka", secim.marka]);
+            if (secim.model) parca.push(["model", secim.model]);
+            if (secim.islem) parca.push(["islem", secim.islem]);
+            kutu.innerHTML = parca.map(([k, v]) =>
+                '<button type="button" class="filtre-etiket" data-kaldir="' + k + '" aria-label="' + esc(v) + ' filtresini kaldır">' +
+                esc(v) + ikonSvg("kapat") + "</button>").join("");
+            const rozet = $(".rozet", acBtn);
+            rozet.hidden = parca.length === 0;
+            rozet.textContent = parca.length;
+        }
+        arac.addEventListener("click", (e) => {
+            const t = e.target.closest("[data-kaldir]");
+            if (!t) return;
+            const k = t.dataset.kaldir;
+            secim[k] = "";
+            if (k === "marka") secim.model = "";
+            seridiCiz();
+        });
+
+        // --- Kartlar ---
+        let gozlemci = null;
+        function seridiCiz() {
+            const liste = isler.filter((i) => uygun(i, secim))
+                .sort((a, b) => trSirala(a.marka, b.marka) || trSirala(a.baslik, b.baslik));
+            etiketleriCiz();
+            const ozet = [secim.marka, secim.model, secim.islem].filter(Boolean).join(" · ");
+            $(".sonuc-sayisi", arac).textContent = liste.length + " çalışma" + (ozet ? "" : "");
+
+            if (liste.length === 0) {
+                const arac_ = [secim.marka, secim.model].filter(Boolean).join(" ") || "aracım";
+                const msj = "Merhaba, " + arac_ + " için " + (secim.islem || "multimedya sistemleri") + " hakkında bilgi almak istiyorum.";
+                serit.innerHTML =
+                    '<div class="is-bos-sonuc">' + ikonSvg("arac") +
+                    "<h3>Bu seçim için henüz video yok</h3>" +
+                    "<p><strong>" + esc(ozet) + "</strong> için de uygulama yapıyoruz. Uygunluk ve fiyat bilgisi için bize yazın.</p>" +
+                    '<div class="buton-satir">' +
+                        '<a class="btn btn-ana" href="' + waHref(C.whatsapp, msj) + '" target="_blank" rel="noopener">' + ikonSvg("mesaj") + "WhatsApp'tan sor</a>" +
+                        '<button type="button" class="btn btn-koyu bos-temizle">Filtreyi temizle</button>' +
+                    "</div></div>";
+                $(".bos-temizle", serit).addEventListener("click", () => { secim = { marka: "", model: "", islem: "" }; seridiCiz(); });
+                oklariGuncelle();
+                return;
+            }
+
+            serit.innerHTML = liste.map((i) => {
+                const ad = [i.marka, i.baslik, i.islem].filter(Boolean).join(" – ");
+                return (
+                    '<article class="is-kart" data-marka="' + esc(i.marka) + '">' +
+                        '<div class="is-medya">' +
+                            '<video controls playsinline preload="none" aria-label="' + esc(ad) + '"' +
+                                (i.poster ? ' poster="' + esc(i.poster) + '"' : "") +
+                                ' data-src="' + esc(i.video) + '"></video>' +
+                            '<div class="is-yok">' + ikonSvg("oynat") + "<span>Video yüklenemedi</span></div>" +
+                        "</div>" +
+                        '<div class="is-bilgi">' +
+                            '<span class="is-marka">' + esc(i.marka) + "</span>" +
+                            "<h3>" + esc(i.baslik) + "</h3>" +
+                            (i.islem ? '<span class="is-islem">' + esc(i.islem) + "</span>" : "") +
+                        "</div>" +
+                    "</article>"
+                );
+            }).join("");
+            serit.scrollLeft = 0;
+
+            const videolar = $$("video", serit);
+            videolar.forEach((v) => {
+                v.addEventListener("error", () => v.closest(".is-medya").classList.add("video-yok"));
+                v.addEventListener("play", () => videolar.forEach((o) => o !== v && o.pause()));
+            });
+
+            // Görünür olan (ve yanındaki) videoları yükle, görünmeyenleri durdur
+            if (gozlemci) gozlemci.disconnect();
+            if ("IntersectionObserver" in window) {
+                gozlemci = new IntersectionObserver((girdiler) => {
+                    girdiler.forEach((g) => {
+                        const v = g.target;
+                        if (g.isIntersecting) {
+                            if (!v.getAttribute("src")) { v.preload = "metadata"; v.src = v.dataset.src + "#t=0.1"; }
+                        } else if (!v.paused) {
+                            v.pause();
+                        }
+                    });
+                }, { root: serit, rootMargin: "0px 400px" });
+                videolar.forEach((v) => gozlemci.observe(v));
+            } else {
+                videolar.forEach((v) => { v.preload = "metadata"; v.src = v.dataset.src + "#t=0.1"; });
+            }
+            oklariGuncelle();
+        }
+
+        // --- Ok butonları ---
+        const oklar = $$(".ok-btn", arac);
+        function oklariGuncelle() {
+            const max = serit.scrollWidth - serit.clientWidth - 2;
+            oklar[0].disabled = serit.scrollLeft <= 2;
+            oklar[1].disabled = serit.scrollLeft >= max;
+        }
+        oklar.forEach((b) => b.addEventListener("click", () => {
+            serit.scrollBy({ left: Number(b.dataset.yon) * serit.clientWidth * 0.85, behavior: "smooth" });
+        }));
+        serit.addEventListener("scroll", oklariGuncelle, { passive: true });
+        window.addEventListener("resize", oklariGuncelle);
+
+        seridiCiz();
     }
 
     /* ---------------- MENÜ ---------------- */
@@ -238,24 +509,63 @@
     function heroVideo() {
         const v = $("#hero-video");
         if (!v) return;
-        const mobil = window.matchMedia("(max-width: 768px)").matches;
+
+        // Mobil tarayıcılar yalnızca SESSİZ ve SAYFA İÇİ videoyu otomatik oynatır
+        v.muted = true;
+        v.defaultMuted = true;
+        v.setAttribute("muted", "");
+        v.playsInline = true;
+        v.setAttribute("playsinline", "");
+        v.setAttribute("webkit-playsinline", "");
+        v.loop = true;
+
         const masaustuSrc = v.dataset.srcMasaustu;
         const mobilSrc = v.dataset.srcMobil;
-        let src = mobil && mobilSrc ? mobilSrc : masaustuSrc;
+        const mobil = window.matchMedia("(max-width: 768px)").matches;
+        let kullaniciDurdurdu = false;
 
+        const oynat = () => {
+            if (kullaniciDurdurdu) return;
+            const p = v.play();
+            if (p && p.catch) p.catch(() => { /* engellendi: ilk dokunuşta tekrar denenecek */ });
+        };
+
+        // Video yüklenip oynatılabilir olduğu anda başlat
+        v.addEventListener("loadeddata", oynat);
+        v.addEventListener("canplay", oynat);
+
+        // Mobil (dikey) video yoksa masaüstü videoya geç ve YENİDEN başlat
         v.addEventListener("error", () => {
-            // Mobil video yoksa masaüstü videoya düş; o da yoksa poster kalır
-            if (v.getAttribute("src") === mobilSrc && masaustuSrc) v.src = masaustuSrc;
-        }, true);
-        v.src = src;
-        const p = v.play();
-        if (p && p.catch) p.catch(() => { /* otomatik oynatma engellendi: poster görünür */ });
+            if (v.getAttribute("src") === mobilSrc && masaustuSrc) {
+                v.src = masaustuSrc;
+                v.load();
+                oynat();
+            }
+        });
+
+        v.src = mobil && mobilSrc ? mobilSrc : masaustuSrc;
+        v.load();
+        oynat();
+
+        // Güç tasarrufu modu vb. otomatik oynatmayı engellerse: sayfaya ilk dokunuşta başlat
+        const olaylar = ["touchend", "pointerup", "click", "keydown"];
+        const ilkDokunus = () => {
+            if (v.paused) oynat();
+            olaylar.forEach((o) => document.removeEventListener(o, ilkDokunus));
+        };
+        olaylar.forEach((o) => document.addEventListener(o, ilkDokunus, { passive: true }));
+
+        // Başka sekmeden/uygulamadan dönülünce kaldığı yerden devam et
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible" && v.paused) oynat();
+        });
 
         const sesBtn = $("#sound-btn");
         if (sesBtn) {
             sesBtn.addEventListener("click", () => {
                 v.muted = !v.muted;
-                if (!v.muted) v.play();
+                kullaniciDurdurdu = false;
+                oynat();
                 sesBtn.innerHTML = (v.muted ? ikonSvg("sesKapali") + "<span>Sesi Aç</span>" : ikonSvg("sesAcik") + "<span>Sesi Kapat</span>");
                 sesBtn.setAttribute("aria-pressed", String(!v.muted));
             });

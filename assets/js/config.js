@@ -44,9 +44,6 @@ window.SATRON = {
 
     // Yapılan İşlemler > Örnek Uygulamalar
     // video: assets/video klasöründeki dosya | poster: önizleme görseli (isteğe bağlı)
-    isler: [
-        // Videolar gelince bu satırın başındaki // işaretini kaldırıp bilgileri doldurun:
-        // { baslik: "Fiat Egea Multimedya Ekran", marka: "Fiat", video: "assets/video/fiat-egea.mp4", poster: "" },
-    ]
+    isler: []
 
 };
